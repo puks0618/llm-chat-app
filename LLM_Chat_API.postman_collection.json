@@ -1,0 +1,103 @@
+DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/llm_chat
+{
+  "info": {
+    "name": "LLM Chat API",
+    "description": "API for LLM Chat Application with Ollama",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Start New Conversation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"message\": \"What is FastAPI?\",\n  \"title\": \"Learning FastAPI\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/ai/chat",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["ai", "chat"]
+        }
+      }
+    },
+    {
+      "name": "Continue Conversation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"message\": \"Can you show me an example?\",\n  \"conversation_id\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/ai/chat",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["ai", "chat"]
+        }
+      }
+    },
+    {
+      "name": "Get All Conversations",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/ai/conversations?user_id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["ai", "conversations"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Messages from Conversation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/ai/messages/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["ai", "messages", "1"]
+        }
+      }
+    }
+  ]
+}
